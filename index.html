@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>CineVerse Mobile</title>
+    <link rel="stylesheet" href="style.css">
+    <meta name="theme-color" content="#0A192F">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+</head>
+<body>
+    <!-- Tela de Login/Cadastro -->
+    <div id="telaAutenticacao" class="tela-autenticacao">
+        <div class="auth-container">
+            <h1>🎬 CineVerse</h1>
+            <p>Aplicativo Mobile</p>
+            
+            <!-- Formulário de Login -->
+            <div id="formLogin" class="auth-form">
+                <h2>Entrar</h2>
+                <div class="form-group">
+                    <label for="loginUsuario">Usuário:</label>
+                    <input type="text" id="loginUsuario" placeholder="Digite seu usuário" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="loginSenha">Senha:</label>
+                    <input type="password" id="loginSenha" placeholder="Digite sua senha" required>
+                </div>
+                
+                <button type="button" class="btn-auth" onclick="fazerLogin()">Entrar</button>
+                
+                <p class="auth-toggle">Não tem conta? <a href="#" onclick="alternarFormulario(event)">Cadastre-se</a></p>
+            </div>
+
+            <!-- Formulário de Cadastro -->
+            <div id="formCadastro" class="auth-form" style="display: none;">
+                <h2>Criar Conta</h2>
+                <div class="form-group">
+                    <label for="cadastroUsuario">Usuário:</label>
+                    <input type="text" id="cadastroUsuario" placeholder="Escolha um usuário" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="cadastroSenha">Senha:</label>
+                    <input type="password" id="cadastroSenha" placeholder="Escolha uma senha" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="cadastroConfirma">Confirmar Senha:</label>
+                    <input type="password" id="cadastroConfirma" placeholder="Confirme a senha" required>
+                </div>
+                
+                <button type="button" class="btn-auth" onclick="fazerCadastro()">Cadastrar</button>
+                
+                <p class="auth-toggle">Já tem conta? <a href="#" onclick="alternarFormulario(event)">Faça login</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tela Principal do App -->
+    <div id="telaApp" class="tela-app" style="display: none;">
+        <!-- Cabeçalho -->
+        <div class="header-app">
+            <h1>🎬 CineVerse</h1>
+            <div class="header-acoes">
+                <span id="nomeUsuario" class="nome-usuario"></span>
+                <button class="btn-logout" onclick="fazerLogout()">Sair</button>
+            </div>
+        </div>
+
+        <!-- Abas de Navegação -->
+        <div class="abas-navegacao">
+            <button class="aba-btn aba-ativa" onclick="mudarAba('catalogo')">📽️ Catálogo</button>
+            <button class="aba-btn" onclick="mudarAba('top5')">⭐ Top 5</button>
+            <button class="aba-btn" onclick="mudarAba('favoritos')">❤️ Favoritos</button>
+            <button class="aba-btn" onclick="mudarAba('assistir')">⏰ Assistir Depois</button>
+            <button class="aba-btn" onclick="mudarAba('meus-comentarios')">💬 Comentários</button>
+        </div>
+
+        <!-- Aba Catálogo -->
+        <div id="abaCatalogo" class="aba-conteudo aba-ativa">
+            <!-- Pesquisa e Filtros -->
+            <div class="pesquisa-filtros">
+                <input type="text" id="pesquisaInput" placeholder="Pesquisar filme..." onkeyup="pesquisarFilmes()">
+                
+                <div class="filtros">
+                    <button class="filtro-btn filtro-ativo" onclick="filtrarCategoria('Todos')">Todos</button>
+                    <button class="filtro-btn" onclick="filtrarCategoria('Ação')">Ação</button>
+                    <button class="filtro-btn" onclick="filtrarCategoria('Drama')">Drama</button>
+                    <button class="filtro-btn" onclick="filtrarCategoria('Comédia')">Comédia</button>
+                    <button class="filtro-btn" onclick="filtrarCategoria('Animação')">Animação</button>
+                    <button class="filtro-btn" onclick="filtrarCategoria('Aventura')">Aventura</button>
+                    <button class="filtro-btn" onclick="filtrarCategoria('Fantasia')">Fantasia</button>
+                    <button class="filtro-btn" onclick="filtrarCategoria('Ficção Científica')">Ficção Científica</button>
+                </div>
+            </div>
+
+            <!-- Grid de Filmes -->
+            <div id="containerFilmes" class="container-filmes">
+                <!-- Filmes serão inseridos aqui -->
+            </div>
+        </div>
+
+        <!-- Aba Top 5 -->
+        <div id="abaTop5" class="aba-conteudo" style="display: none;">
+            <div class="top5-container">
+                <h2>⭐ Top 5 Filmes Melhor Avaliados</h2>
+                <div id="containerTop5" class="top5-lista">
+                    <!-- Top 5 será inserido aqui -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Aba Favoritos -->
+        <div id="abaFavoritos" class="aba-conteudo" style="display: none;">
+            <div class="lista-container">
+                <h2>❤️ Meus Favoritos</h2>
+                <div id="containerFavoritos" class="lista-filmes">
+                    <!-- Favoritos serão inseridos aqui -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Aba Assistir Depois -->
+        <div id="abaAssistir" class="aba-conteudo" style="display: none;">
+            <div class="lista-container">
+                <h2>⏰ Assistir Depois</h2>
+                <div id="containerAssistir" class="lista-filmes">
+                    <!-- Filmes para assistir depois serão inseridos aqui -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Aba Meus Comentários -->
+        <div id="abaMeusComentarios" class="aba-conteudo" style="display: none;">
+            <div class="meus-comentarios-container">
+                <h2>💬 Meus Comentários</h2>
+                <div id="containerMeusComentarios" class="meus-comentarios-lista">
+                    <!-- Comentários do usuário serão inseridos aqui -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Detalhes do Filme -->
+    <div id="modalFilme" class="modal-filme" style="display: none;">
+        <div class="modal-conteudo">
+            <button class="modal-fechar" onclick="fecharModal()">✖</button>
+            
+            <div class="modal-poster">
+                <img id="modalImagem" src="" alt="Poster">
+            </div>
+
+            <div class="modal-info">
+                <h2 id="modalTitulo"></h2>
+                <p class="modal-categoria" id="modalCategoria"></p>
+                <div class="modal-nota" id="modalNota"></div>
+                
+                <div class="modal-detalhes">
+                    <p id="modalSinopse"></p>
+                    <p><strong>Ano:</strong> <span id="modalAno"></span></p>
+                    <p><strong>Diretor:</strong> <span id="modalDiretor"></span></p>
+                    <p><strong>Elenco:</strong> <span id="modalElenco"></span></p>
+                </div>
+
+                <!-- Botões de Ação -->
+                <div class="modal-acoes">
+                    <button class="btn-acao btn-favorito" id="btnFavorito" onclick="adicionarFavorito()">❤️ Favoritar</button>
+                    <button class="btn-acao btn-assistir" id="btnAssistir" onclick="adicionarAssistirDepois()">⏰ Assistir Depois</button>
+                </div>
+
+                <!-- Seção de Comentários -->
+                <div class="comentarios-secao">
+                    <h3>💬 Comentários</h3>
+                    
+                    <div class="novo-comentario">
+                        <textarea id="textoComentario" placeholder="Adicione seu comentário..." maxlength="500"></textarea>
+                        <button class="btn-enviar-comentario" onclick="adicionarComentario()">Enviar</button>
+                    </div>
+
+                    <div id="listaComentarios" class="lista-comentarios">
+                        <!-- Comentários serão inseridos aqui -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-database-compat.js"></script>
+
+    <script src="movies_data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
